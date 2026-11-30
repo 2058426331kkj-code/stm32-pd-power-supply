@@ -1,0 +1,15 @@
+; STM32F070F6P6: 32 KiB Flash, 6 KiB SRAM.
+; Keep the 1536-byte startup stack at the top of RAM, with no heap.
+LR_IROM1 0x08000000 0x00008000 {
+  ER_IROM1 0x08000000 0x00008000 {
+    startup_stm32f070x6.o (RESET, +First)
+    *(InRoot$$Sections)
+    .ANY (+RO)
+  }
+  RW_IRAM1 0x20000000 0x00001200 {
+    .ANY (+RW +ZI)
+  }
+  ARM_LIB_STACK 0x20001200 UNINIT 0x00000600 {
+    startup_stm32f070x6.o (STACK)
+  }
+}

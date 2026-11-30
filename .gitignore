@@ -1,0 +1,7 @@
+firmware/MDK-ARM/Objects/
+firmware/MDK-ARM/Listings/
+firmware/MDK-ARM/build.log
+firmware/build/
+tmp/
+*.uvguix.*
+*.uvgui.*
